@@ -1,0 +1,381 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Brand palette from the brand kit (../brand). Static so the variables always exist,
+   because SVGs like the logo reference them directly rather than through classes. */
+@theme static {
+  --color-sendeck-green: #0e5a3c;
+  --color-marigold: #f2a900;
+  --color-ink: #0f1a15;
+  --color-muted-text: #4a5a52;
+  --color-cream: #f7f4ec;
+  --color-mint: #e3f1ea;
+  --color-signal-red: #c23b22;
+  --color-line: #e4dfd3;
+  --color-white: #ffffff;
+
+  /* WhatsApp's light theme, used only to draw WhatsApp chats so they look like the
+     real app. Not brand colours: never use these outside chat illustrations. */
+  --color-chat-wallpaper: #efeae2;
+  --color-chat-outgoing: #d9fdd3;
+  --color-chat-tick: #53bdeb;
+  --color-chat-accent: #008069;
+}
+
+@theme {
+  /* Display type is Inter Light: large, tight and quiet. Light is only used at display sizes. */
+  --text-display: clamp(3rem, 1.4rem + 6.4vw, 7.5rem);
+  --text-display--line-height: 1;
+  --text-display--letter-spacing: -0.05em;
+
+  /* Section headings: the same light voice as the hero, one step down. */
+  --text-heading: clamp(2.25rem, 1.4rem + 2.8vw, 4rem);
+  --text-heading--line-height: 1.05;
+  --text-heading--letter-spacing: -0.04em;
+
+  --radius-card: 0.75rem;
+  --container-page: 80rem;
+  --spacing-header: 4rem;
+  /* Each "How it works" step is tall enough that scrolling through it reads as one beat. */
+  --spacing-story-step: 70svh;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Entrances read --enter-delay so a parent can stagger its children. */
+  --animate-enter: enter 900ms var(--ease-out-soft) var(--enter-delay, 0ms) both;
+  /* Arrives like a pending order, then turns green once it has settled. */
+  --animate-enter-confirm:
+    enter 900ms var(--ease-out-soft) var(--enter-delay, 0ms) both,
+    confirm 700ms var(--ease-out-soft) calc(var(--enter-delay, 0ms) + 800ms) both;
+
+  --animate-tap: tap 500ms var(--ease-out-soft) var(--enter-delay, 0ms) both;
+  /* For elements whose resting state is hidden: visible until the delay, then fades away. */
+  --animate-fade-out: fade-out 300ms ease-out var(--enter-delay, 0ms) both;
+
+  /* A WhatsApp reply button being tapped: a brief press, then back to normal. */
+  @keyframes tap {
+    40% {
+      background-color: var(--color-chat-wallpaper);
+      transform: scale(0.97);
+    }
+  }
+
+  @keyframes strike {
+    from {
+      transform: scaleX(0);
+    }
+  }
+
+  @keyframes count-up {
+    from {
+      --count: 0;
+    }
+  }
+
+  @keyframes drift {
+    to {
+      transform: translateY(12%) scale(1.06);
+    }
+  }
+
+  @keyframes ease-away {
+    to {
+      opacity: 0.2;
+      transform: translateY(-3rem);
+    }
+  }
+
+  @keyframes fade-out {
+    from {
+      opacity: 1;
+    }
+  }
+
+  @keyframes enter {
+    from {
+      opacity: 0;
+      transform: translateY(0.35em);
+      filter: blur(10px);
+    }
+  }
+
+  /* --confirm-from lets dark surfaces start the word from a lighter colour. */
+  @keyframes confirm {
+    from {
+      color: var(--confirm-from, var(--color-muted-text));
+    }
+  }
+}
+
+@theme inline {
+  --font-sans: var(--font-inter);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --background: var(--color-white);
+  --foreground: var(--color-ink);
+  --card: var(--color-white);
+  --card-foreground: var(--color-ink);
+  --popover: var(--color-white);
+  --popover-foreground: var(--color-ink);
+  --primary: var(--color-sendeck-green);
+  --primary-foreground: var(--color-white);
+  --secondary: var(--color-mint);
+  --secondary-foreground: var(--color-sendeck-green);
+  --muted: var(--color-mint);
+  --muted-foreground: var(--color-muted-text);
+  --accent: var(--color-mint);
+  --accent-foreground: var(--color-sendeck-green);
+  --destructive: var(--color-signal-red);
+  --border: var(--color-line);
+  --input: var(--color-line);
+  --ring: var(--color-sendeck-green);
+  /* Chart colours get a brand palette when the dashboard charts are designed. */
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  /* Buttons and inputs. Cards use --radius-card. */
+  --radius: 0.625rem;
+  --sidebar: var(--color-white);
+  --sidebar-foreground: var(--color-ink);
+  --sidebar-primary: var(--color-sendeck-green);
+  --sidebar-primary-foreground: var(--color-white);
+  --sidebar-accent: var(--color-mint);
+  --sidebar-accent-foreground: var(--color-sendeck-green);
+  --sidebar-border: var(--color-line);
+  --sidebar-ring: var(--color-sendeck-green);
+}
+
+/* Lets the pricing number count up: a registered integer can be animated, an
+   unregistered custom property can't. */
+@property --count {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+
+/* Scroll-linked motion. Every utility here only animates when the browser supports
+   scroll timelines and the visitor allows motion; otherwise the content just shows. */
+
+/* Fades, rises and sharpens as the element scrolls into view. --reveal-offset staggers
+   siblings by shifting where in the scroll each one starts. */
+@utility reveal {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: enter var(--ease-out-soft) both;
+      animation-timeline: view();
+      animation-range: entry calc(10% + var(--reveal-offset, 0%)) cover
+        calc(30% + var(--reveal-offset, 0%));
+    }
+  }
+}
+
+/* A line drawn across a receipt row as it reaches the middle of the screen. */
+@utility strike-on-scroll {
+  transform-origin: left;
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: strike linear both;
+      animation-timeline: view();
+      animation-range: cover calc(35% + var(--reveal-offset, 0%)) cover
+        calc(50% + var(--reveal-offset, 0%));
+    }
+  }
+}
+
+/* Shows --count-to as text; counts up from 0 while scrolling into view. */
+@utility count-up {
+  --count: var(--count-to);
+  counter-reset: count var(--count);
+
+  &::after {
+    content: counter(count);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: count-up var(--ease-out-soft) both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 45%;
+    }
+  }
+}
+
+/* The hero photo moves slower than the page. */
+@utility drift-on-scroll {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) {
+      animation: drift linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100svh;
+    }
+  }
+}
+
+/* Hero text eases up and away as the hero leaves the screen. */
+@utility ease-away-on-scroll {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: ease-away linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+  }
+}
+
+/* FAQ answers open and close by animating to their natural height. */
+@utility details-animated {
+  &::details-content {
+    block-size: 0;
+    overflow: clip;
+  }
+
+  &[open]::details-content {
+    block-size: auto;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    &::details-content {
+      transition:
+        block-size 300ms var(--ease-out-soft),
+        content-visibility 300ms allow-discrete;
+    }
+  }
+}
+
+/* The closing call to action's background: brand green deepening toward ink, lit
+   from the top right by mint, with a faint warm hint low on the left. Marigold is
+   kept weak because mixed with green it turns olive. The only gradient on the site
+   (ADR 0007). */
+@utility bg-closing {
+  background-color: var(--color-sendeck-green);
+  background-image:
+    radial-gradient(
+      70% 90% at 92% 0%,
+      color-mix(in oklab, var(--color-mint) 24%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      55% 75% at 0% 100%,
+      color-mix(in oklab, var(--color-marigold) 12%, transparent),
+      transparent 70%
+    ),
+    linear-gradient(
+      160deg,
+      var(--color-sendeck-green) 25%,
+      color-mix(in oklab, var(--color-sendeck-green) 50%, var(--color-ink))
+    );
+}
+
+/* One container and one column grid for every marketing surface. */
+@utility page-container {
+  width: 100%;
+  max-width: var(--container-page);
+  margin-inline: auto;
+  padding-inline: calc(var(--spacing) * 5);
+
+  @media (width >= 48rem) {
+    padding-inline: calc(var(--spacing) * 8);
+  }
+
+  @media (width >= 64rem) {
+    padding-inline: calc(var(--spacing) * 10);
+  }
+}
+
+/* The hero fills the first screen, with the header laid over it. svh keeps it
+   steady while mobile browser bars show and hide. */
+@utility min-h-hero {
+  min-height: 100svh;
+}
+
+@utility page-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: calc(var(--spacing) * 4);
+
+  @media (width >= 48rem) {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    column-gap: calc(var(--spacing) * 6);
+  }
+
+  @media (width >= 64rem) {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+}
+
+@layer base {
+  :root {
+    interpolate-size: allow-keywords;
+  }
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+  /* Safari still draws its own marker on <summary>; the FAQ uses a Lucide icon instead. */
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+  /* The header is fixed, so jumping to a section must leave room for it. */
+  html {
+    scroll-padding-top: var(--spacing-header);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}

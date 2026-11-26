@@ -1,0 +1,10 @@
+export type OrderStatus =
+  | "new"
+  | "awaiting_confirmation"
+  | "needs_approval"
+  | "confirmed"
+  | "changed"
+  | "no_reply"
+  | "cancelled"
+  | "dispatched"
+  | "delivered"
