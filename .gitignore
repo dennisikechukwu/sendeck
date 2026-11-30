@@ -8,5 +8,5 @@
 
 # local pointer to the private project notes in frontend/docs/
 /CLAUDE.md
-config.bat
 node_modules
+.env*
