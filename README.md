@@ -13,3 +13,7 @@ Sendeck is an AI agent for Nigerian online vendors who offer pay on delivery. It
 | `brand/`    | Logo, mark and icons in SVG and PNG                                | Done        |
 
 See [frontend/README.md](frontend/README.md) to run the app.
+
+## Author
+
+Built by [Dennis Ikechukwu](https://github.com/dennisikechukwu) · [dennislab.me](https://www.dennislab.me)
